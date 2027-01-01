@@ -59,7 +59,7 @@
 | 元素 | 规则 | 示例 |
 | --- | --- | --- |
 | 命名空间、类型、方法、属性、事件 | PascalCasing，非公共成员也遵循此规则 | `Zongsoft.Services`、`GetAccessor`、`IsDisposed` |
-| 接口 | 大写 `I` 前缀加 PascalCasing | `IDataAccess`、`IMatchable` |
+| 接口 | 大写 `I` 前缀加 PascalCasing | `IDataAccessor`、`IMatchable` |
 | 私有实例字段、私有静态字段 | 默认 `_camelCase`；允许全大写命名及以下划线包围的名称 | `_name`、`DEFAULT_CAPACITY`、`_GaugeMethod_` |
 | 参数、普通局部变量、主构造函数参数 | camelCasing | `name`、`result`、`cancellation` |
 | 公共或受保护字段，包括只读字段 | PascalCasing；新增时先评估是否应为属性 | `Instance`、`Empty` |
@@ -80,7 +80,7 @@
 
 ### 2.2 类型后缀
 
-- 提供可继承实现骨架的基类默认以 `Base` 结尾，如 `DataAccessBase`、`HandlerBase<TArgument>`。以抽象类表达的数据模型保留领域名称，不机械添加 `Base`。
+- 提供可继承实现骨架的基类默认以 `Base` 结尾，如 `DataAccessorBase`、`HandlerBase<TArgument>`。以抽象类表达的数据模型保留领域名称，不机械添加 `Base`。
 - 工具静态类通常以 `Utility` 或 `Helper` 结尾；扩展方法容器使用单数 `Extension`，如 `ServiceProviderExtension`。
 - 配置类型使用 `Options`、`Settings` 或 `ConnectionSettings`，操作上下文使用 `Context`，元数据使用 `Descriptor`，集合使用 `Collection`，具体名称应符合其实际职责。
 - 异常、特性和事件参数类型分别以 `Exception`、`Attribute`、`EventArgs` 结尾。
@@ -911,7 +911,7 @@ if(value < 0)
 
 **公共入口与扩展点如何配合。** 第 6.2 节强调将公共流程集中维护，再将具体步骤交给派生类型。以 [泛型处理器基类](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Components/HandlerBase%601.cs) 为例，可以沿着 `HandleAsync` 到 `OnHandleAsync` 的调用关系，观察重载转发、泛型与非泛型接口桥接，以及参数转换与具体处理的职责划分。
 
-**公共抽象与具体实现如何分工。** 第 6.1 节要求行为归属于拥有相应契约的层次。对照 Core 中的 [数据访问提供者基类](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Data/DataAccessProviderBase.cs) 与 Data 中的 [具体提供者](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/src/DataAccessProvider.cs)，可以看到访问器获取、名称处理和缓存复用由基类组织，而具体访问器的创建与注入通过 `CreateAccessor` 扩展点完成。这种分工有助于判断哪些行为适合复用，哪些应留在具体实现中。
+**公共抽象与具体实现如何分工。** 第 6.1 节要求行为归属于拥有相应契约的层次。对照 Core 中的 [数据访问提供者基类](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Data/DataAccessorProviderBase.cs) 与 Data 中的 [具体提供者](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Data/src/DataAccessorProvider.cs)，可以看到访问器获取、名称处理和缓存复用由基类组织，而具体访问器的创建与注入通过 `CreateAccessor` 扩展点完成。这种分工有助于判断哪些行为适合复用，哪些应留在具体实现中。
 
 **服务契约如何连接到运行时实例。** 第 6.4 节将服务消费与装配职责分开。结合 [服务注册](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/ServiceCollectionExtension.cs) 和 [具名服务定位](https://github.com/Zongsoft/framework/blob/main/Zongsoft.Core/src/Services/ServiceLocator.cs) 的实现，可以理解服务契约、注册信息与提供者如何协作，也能看清服务别名、具名实例和提供者名称各自参与解析的位置。
 
